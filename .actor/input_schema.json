@@ -1,0 +1,129 @@
+{
+  "title": "US CMS Open Payments Pharma and Medical Device Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "paymentType": {
+      "title": "Open Payments Dataset Type",
+      "type": "string",
+      "description": "Select which official CMS Sunshine Act ledger to extract: General Payments (consulting, speaking, travel, food, royalties), Research Payments (clinical trials), or Physician Ownership & Investment interests.",
+      "editor": "select",
+      "default": "general",
+      "enum": ["general", "research", "ownership"],
+      "enumTitles": [
+        "General Payments (Consulting, Speaking, Travel, Food)",
+        "Research Payments (Clinical Studies & Grants)",
+        "Ownership and Investment Interests"
+      ]
+    },
+    "programYear": {
+      "title": "Program Year",
+      "type": "string",
+      "description": "Reporting calendar year to query. Select Latest Available to automatically resolve the newest published CMS program year.",
+      "editor": "select",
+      "default": "latest",
+      "enum": ["latest", "2025", "2024", "2023", "2022", "2021"],
+      "enumTitles": [
+        "Latest Available Year (Auto-Detect)",
+        "2025",
+        "2024",
+        "2023",
+        "2022",
+        "2021"
+      ]
+    },
+    "manufacturerName": {
+      "title": "Pharma or Device Manufacturer Name (Optional)",
+      "type": "string",
+      "description": "Optional partial manufacturer or GPO name (e.g., Pfizer, Eli Lilly, AbbVie, Medtronic, Intuitive Surgical, Novo Nordisk, Boston Scientific).",
+      "editor": "textfield",
+      "default": "Pfizer"
+    },
+    "recipientState": {
+      "title": "Recipient US State (Optional, 2-Letter)",
+      "type": "string",
+      "description": "Optional two-letter US state code for the receiving physician or teaching hospital (e.g., CA, NY, TX, FL, MA, IL).",
+      "editor": "textfield",
+      "default": "CA"
+    },
+    "recipientCity": {
+      "title": "Recipient City (Optional)",
+      "type": "string",
+      "description": "Optional city name filter (e.g., Boston, New York, Houston, Los Angeles).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "recipientLastName": {
+      "title": "Physician Last Name (Optional)",
+      "type": "string",
+      "description": "Optional physician or covered practitioner last name filter.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "teachingHospitalName": {
+      "title": "Teaching Hospital Name (Optional)",
+      "type": "string",
+      "description": "Optional partial teaching hospital name filter (e.g., Mayo, Cleveland Clinic, Johns Hopkins, Stanford).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "specialty": {
+      "title": "Medical Specialty Keyword (Optional)",
+      "type": "string",
+      "description": "Optional physician specialty filter (e.g., Oncology, Cardiology, Orthopedic, Neurology, Dermatology, Psychiatry).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "productName": {
+      "title": "Drug or Medical Device Product Name (Optional)",
+      "type": "string",
+      "description": "Optional partial product name filter (e.g., Ozempic, Keytruda, Humira, Eliquis, Da Vinci, Mounjaro).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "natureOfPayment": {
+      "title": "Nature of Payment Filter (General Mode, Optional)",
+      "type": "string",
+      "description": "Optional payment category keyword (e.g., Consulting Fee, Honoraria, Compensation for services, Travel and Lodging, Food and Beverage, Royalty or License).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "npiNumbers": {
+      "title": "Direct 10-Digit Physician NPI Numbers (Optional)",
+      "type": "array",
+      "description": "Optional list of exact 10-digit National Provider Identifier (NPI) numbers to screen directly against CMS Open Payments, bypassing manufacturer and state filters.",
+      "editor": "stringList",
+      "default": []
+    },
+    "minAmountUsd": {
+      "title": "Minimum Payment Amount (USD)",
+      "type": "number",
+      "description": "Filter out records whose total payment or investment value in USD is below this threshold (0 for no limit).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Order in which extracted Sunshine Act payment records are ranked.",
+      "editor": "select",
+      "default": "amount_desc",
+      "enum": ["amount_desc", "date_desc", "manufacturer_asc"],
+      "enumTitles": [
+        "Highest USD Amount First",
+        "Newest Payment Date First",
+        "Manufacturer Name (A to Z)"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum Payment Records to Extract",
+      "type": "integer",
+      "description": "Maximum number of CMS Open Payments records to export.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  }
+}

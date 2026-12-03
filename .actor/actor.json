@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-cms-open-payments-extractor",
+  "title": "US CMS Open Payments Pharma and Medical Device Extractor",
+  "description": "Extract official US Sunshine Act pharmaceutical and medical device manufacturer payments to physicians, non-physician practitioners, and teaching hospitals from CMS Open Payments (General, Research, and Ownership datasets) with NPI numbers, specialties, products, and USD amounts without proxies or API keys.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

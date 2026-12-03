@@ -1,0 +1,30 @@
+{
+  "actorSpecification": 1,
+  "title": "CMS Open Payments Records",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "programYear",
+          "paymentType",
+          "paymentDate",
+          "amountUsd",
+          "manufacturerName",
+          "recipientName",
+          "recipientNpi",
+          "recipientType",
+          "specialty",
+          "recipientCity",
+          "recipientState",
+          "natureOfPayment",
+          "primaryProductName",
+          "openPaymentsProfileUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}
